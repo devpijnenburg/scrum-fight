@@ -57,8 +57,15 @@ services:
       # debug | info | warn | error (standaard info), zie docs/kamerflows.md
       LOG_LEVEL: ${LOG_LEVEL:-info}
     networks:
-      - default    # database en frontend
-      - murderbot  # gedeeld netwerk met Seq
+      default:
+        # Stabiele single-IP alias voor de frontend-nginx. De frontend zit ook
+        # op murderbot (voor Umami); zou nginx naar 'backend' proxyen, dan
+        # resolvet die naam naar meerdere IP's (default + murderbot) en gaat
+        # socket.io round-robinnen over dode murderbot-adressen. Via deze alias,
+        # die alleen op het default-netwerk bestaat, krijgt nginx precies één IP.
+        aliases:
+          - backend-direct
+      murderbot:  # gedeeld netwerk met Seq
 
   frontend:
     image: ghcr.io/${GHCR_OWNER}/scrum-fight-frontend:latest
@@ -69,6 +76,9 @@ services:
     depends_on:
       - backend
     environment:
+      # nginx praat met de backend via de default-only alias (stabiel single-IP,
+      # zie backend.networks) i.p.v. 'backend', dat op murderbot meerdere IP's geeft.
+      BACKEND_URL: http://backend-direct:3000
       # Interne Umami op het murderbot-netwerk; nginx proxyt /stats hiernaartoe
       UMAMI_UPSTREAM: ${UMAMI_UPSTREAM:-http://umami:3000}
     networks:

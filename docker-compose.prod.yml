@@ -68,6 +68,12 @@ services:
     restart: unless-stopped
     depends_on:
       - backend
+    environment:
+      # Interne Umami op het murderbot-netwerk; nginx proxyt /stats hiernaartoe
+      UMAMI_UPSTREAM: ${UMAMI_UPSTREAM:-http://umami:3000}
+    networks:
+      - default    # database en backend
+      - murderbot  # gedeeld netwerk met Umami (en Seq)
     ports:
       - "${FRONTEND_PORT:-8080}:80"
 

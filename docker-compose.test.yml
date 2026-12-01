@@ -74,6 +74,11 @@ services:
     environment:
       # Aparte Umami-website voor acceptance
       UMAMI_WEBSITE_ID: 2616061e-58a5-4cb4-8ddd-a8dc8dbec00c
+      # Interne Umami op het murderbot-netwerk; nginx proxyt /stats hiernaartoe
+      UMAMI_UPSTREAM: ${UMAMI_UPSTREAM:-http://umami:3000}
+    networks:
+      - default    # database en backend
+      - murderbot  # gedeeld netwerk met Umami (en Seq)
     ports:
       - "${FRONTEND_TEST_PORT:-8082}:80"
 

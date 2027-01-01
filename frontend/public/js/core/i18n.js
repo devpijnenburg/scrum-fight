@@ -206,7 +206,7 @@ const TRANSLATIONS = {
 
     'footer.privacy': 'Privacybeleid',
     'footer.terms': 'Algemene voorwaarden',
-    'footer.copy': '© 2026 ScrumFight',
+    'footer.copy': `© ${new Date().getFullYear()} ScrumFight`,
     'footer.col.product': 'Product',
     'footer.col.account': 'Account',
     'footer.col.legal': 'Juridisch',
@@ -610,7 +610,7 @@ const TRANSLATIONS = {
 
     'footer.privacy': 'Privacy Policy',
     'footer.terms': 'Terms & Conditions',
-    'footer.copy': '© 2026 ScrumFight',
+    'footer.copy': `© ${new Date().getFullYear()} ScrumFight`,
     'footer.col.product': 'Product',
     'footer.col.account': 'Account',
     'footer.col.legal': 'Legal',

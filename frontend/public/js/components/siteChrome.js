@@ -316,7 +316,7 @@ class SiteFooter extends HTMLElement {
           </nav>
         </div>
         <div class="footer-bottom">
-          <span class="footer-copy" data-i18n="footer.copy">© 2026 ScrumFight</span>
+          <span class="footer-copy" data-i18n="footer.copy">© ${new Date().getFullYear()} ScrumFight</span>
         </div>
       </footer>
     `;
